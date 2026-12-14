@@ -728,7 +728,7 @@ function findCk(line) {
 
 function extractPeriod(line) {
   // 「期」和「第」都可能缺失（如：进场4天、场外退场第1天、进场期第5天）
-  const m = line.match(/([进進退]).*?场[期]?第?(\d+)[天月]/) || line.match(/([進退])場[期]?D(\d+)/);
+  const m = line.match(/([进進退]).*?场[期]?\s*第?\s*(\d+)\s*[天月]/) || line.match(/([進退])場[期]?D(\d+)/);
   if (!m) return null;
   return ((m[1]==='进'||m[1]==='進') ? '進場期' : '退場期') + 'D' + m[2];
 }
