@@ -2236,7 +2236,7 @@
         "mag": 522,
         "brk": 35,
         "period": "退場期D63",
-        "price": 428.74
+        "price": 428.61
       }
     },
     "coins|BTC": {
@@ -5842,7 +5842,7 @@
         "mag": 580,
         "brk": 34,
         "period": "退場期D64",
-        "price": 44732.9
+        "price": 44697
       }
     },
     "coins|CRV": {
@@ -7218,7 +7218,7 @@
         "mag": 642,
         "brk": 22,
         "period": "退場期D65",
-        "price": 0.04452
+        "price": 0.04448
       }
     },
     "coins|ETH": {
@@ -10801,7 +10801,7 @@
         "mag": 692,
         "brk": 29,
         "period": "退場期D64",
-        "price": 1375.68
+        "price": 1374.59
       }
     },
     "coins|HYPE": {
@@ -12035,7 +12035,7 @@
         "mag": 772,
         "brk": 94,
         "period": "退場期D36",
-        "price": 61.018
+        "price": 60.857
       }
     },
     "coins|LINK": {
@@ -13398,7 +13398,7 @@
         "mag": 783,
         "brk": 102,
         "period": "退場期D60",
-        "price": 39.12
+        "price": 39.11
       }
     },
     "coins|PEPE": {
@@ -15826,7 +15826,7 @@
         "mag": 865,
         "brk": 57,
         "period": "退場期D69",
-        "price": 0.00229
+        "price": 0.00227
       }
     },
     "coins|SEI": {
@@ -23539,7 +23539,7 @@
         "mag": 642,
         "brk": 24,
         "period": "退場期D62",
-        "price": 55.04
+        "price": 54.88
       }
     },
     "coins|SUI": {
@@ -24749,7 +24749,7 @@
         "mag": 579,
         "brk": 5,
         "period": "退場期D59",
-        "price": 0.5357
+        "price": 0.5346
       }
     },
     "coins|TRUMP": {
@@ -25968,7 +25968,7 @@
         "mag": 1110,
         "brk": 62,
         "period": "退場期D65",
-        "price": 0.746
+        "price": 0.741
       }
     },
     "coins|UNI": {
@@ -26685,7 +26685,7 @@
         "mag": 739,
         "brk": 59,
         "period": "退場期D33",
-        "price": 3.809
+        "price": 3.805
       }
     },
     "coins|ZEC": {
@@ -27895,7 +27895,7 @@
         "mag": 706,
         "brk": -45,
         "period": "退場期D33",
-        "price": 604.78
+        "price": 600.07
       }
     },
     "commodities|COPPER": {
@@ -28830,7 +28830,8 @@
       "2026-12-15": {
         "mag": 624,
         "brk": -109,
-        "period": "退場期D53"
+        "period": "退場期D53",
+        "price": 5.3355
       }
     },
     "commodities|GOLD": {
@@ -29882,7 +29883,7 @@
         "mag": 684,
         "brk": 91,
         "period": "退場期D89",
-        "price": 3698.7
+        "price": 3701.17
       }
     },
     "commodities|OIL": {
@@ -31678,7 +31679,8 @@
       "2026-12-15": {
         "mag": 1224,
         "brk": 211,
-        "period": "進場期D8"
+        "period": "進場期D8",
+        "price": 216.5
       }
     },
     "commodities|SILVER": {
@@ -32720,7 +32722,7 @@
         "mag": 675,
         "brk": 47,
         "period": "退場期D88",
-        "price": 42.94
+        "price": 42.97
       }
     },
     "macro|BTC_VEGA": {
@@ -39306,7 +39308,7 @@
         "mag": 769,
         "brk": 13,
         "period": "退場期D53",
-        "price": 633.15
+        "price": 632.1
       }
     },
     "stocks|AAOI": {
@@ -40336,7 +40338,7 @@
         "mag": 773,
         "brk": 8,
         "period": "退場期D56",
-        "price": 30.84
+        "price": 30.51
       }
     },
     "stocks|AAPL": {
@@ -41539,7 +41541,7 @@
         "mag": 577,
         "brk": -81,
         "period": "退場期D9",
-        "price": 330.36
+        "price": 330.12
       }
     },
     "stocks|AMZN": {
@@ -42755,7 +42757,7 @@
         "brk": 139,
         "period": "退場期D25",
         "zj": true,
-        "price": 254.4
+        "price": 254.24
       }
     },
     "stocks|AXTI": {
@@ -43803,7 +43805,7 @@
         "mag": 881,
         "brk": 42,
         "period": "退場期D59",
-        "price": 31.83
+        "price": 31.72
       }
     },
     "stocks|CIRCLE": {
@@ -45015,7 +45017,7 @@
         "mag": 866,
         "brk": -54,
         "period": "退場期D43",
-        "price": 41.2
+        "price": 40.93
       }
     },
     "stocks|COIN": {
@@ -46203,7 +46205,7 @@
         "mag": 1197,
         "brk": -6,
         "period": "退場期D66",
-        "price": 91.54
+        "price": 91.12
       }
     },
     "stocks|GLW": {
@@ -47096,7 +47098,7 @@
         "mag": 898,
         "brk": 19,
         "period": "退場期D54",
-        "price": 100.31
+        "price": 100.04
       }
     },
     "stocks|GOOG": {
@@ -48295,7 +48297,7 @@
         "period": "退場期D48",
         "kd": "tui-tp",
         "jl": "止盈空",
-        "price": 266.72
+        "price": 266.57
       }
     },
     "stocks|HOOD": {
@@ -49533,7 +49535,7 @@
         "mag": 904,
         "brk": 32,
         "period": "退場期D70",
-        "price": 65.34
+        "price": 65.3
       }
     },
     "stocks|HYNIX": {
@@ -50450,7 +50452,7 @@
         "brk": 25,
         "period": "進場期D12",
         "zj": true,
-        "price": 859.72
+        "price": 858.65
       }
     },
     "stocks|MSFT": {
@@ -51641,7 +51643,7 @@
         "mag": 511,
         "brk": -18,
         "period": "退場期D30",
-        "price": 430.92
+        "price": 430.7
       }
     },
     "stocks|MU": {
@@ -52829,7 +52831,7 @@
         "kd": "jin-tp",
         "jl": "止盈多",
         "zj": true,
-        "price": 759.78
+        "price": 757.69
       }
     },
     "stocks|NVDA": {
@@ -54029,7 +54031,7 @@
         "period": "退場期D53",
         "kd": "tui-tp",
         "jl": "止盈空",
-        "price": 121.48
+        "price": 120.53
       }
     },
     "stocks|PLTR": {
@@ -55065,7 +55067,7 @@
         "mag": 1103,
         "brk": 102,
         "period": "進場期D11",
-        "price": 177.76
+        "price": 177.93
       }
     },
     "stocks|SAMSUNG": {
@@ -57088,7 +57090,7 @@
         "mag": 1072,
         "brk": 61,
         "period": "退場期D40",
-        "price": 84.34
+        "price": 83.99
       }
     },
     "stocks|SPCX": {
@@ -57870,7 +57872,7 @@
         "mag": 1165,
         "brk": 245,
         "period": "進場期D5",
-        "price": 148.89
+        "price": 148.79
       }
     },
     "stocks|TSLA": {
@@ -59071,7 +59073,7 @@
         "mag": 965,
         "brk": 78,
         "period": "退場期D8",
-        "price": 373.56
+        "price": 372.98
       }
     },
     "stocks|OPENAI": {
@@ -59542,7 +59544,7 @@
         "mag": 828,
         "brk": 208,
         "period": "進場期D3",
-        "price": 1349.83
+        "price": 1340.33
       }
     },
     "stocks|ANTHROPIC": {
@@ -59999,7 +60001,7 @@
         "mag": 1283,
         "brk": 184,
         "period": "進場期D11",
-        "price": 129.9
+        "price": 129.39
       }
     },
     "coins|AAVE": {
@@ -60386,7 +60388,7 @@
         "mag": 803,
         "brk": 76,
         "period": "退場期D49",
-        "price": 86.83
+        "price": 86.71
       }
     },
     "stocks|TSM": {
@@ -60515,7 +60517,7 @@
         "period": "退場期D65",
         "kd": "tui-tp",
         "jl": "止盈空",
-        "price": 320.25
+        "price": 319.76
       }
     }
   },
