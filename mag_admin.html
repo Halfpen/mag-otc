@@ -1010,7 +1010,7 @@ function buildNewHtml() {
   const pm = h.match(/<th class="today" title="(\d{4}-\d{2}-\d{2})">/);
   if (pm) {
     const prevDate  = pm[1];
-    const prevLabel = prevDate.slice(5).replace('-', '/');
+    const prevLabel = prevDate.slice(5).split('-').map(Number).join('/');   // 2026-12-15：同 th 嘅 label 一致（8/24，唔係 08/24）
     h = h.replace(
       `<th class="today" title="${prevDate}">${prevLabel}</th>`,
       `<th title="${prevDate}">${prevLabel}</th>`
