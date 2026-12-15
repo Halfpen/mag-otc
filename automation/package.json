@@ -1,0 +1,14 @@
+{
+  "name": "mag-automation",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "mag": "./mag.mjs"
+  },
+  "scripts": {
+    "verify-kd": "node mag.mjs verify-kd"
+  }
+}
