@@ -16,6 +16,15 @@ export function extractPeriodParts(text) {
 }
 export const periodString = (t, d) => t + 'D' + d;
 
+export function missingFields(f) {
+  const m = [];
+  if (f.mag === null || f.mag === undefined) m.push('mag');
+  if (f.brk === null || f.brk === undefined) m.push('brk');
+  if (!f.period_type) m.push('period_type');
+  if (f.day === null || f.day === undefined) m.push('day');
+  return m;
+}
+
 export function parseFields(text) {
   const mm = text.match(/场外指数\s*(\d+)/) || text.match(/場外指數\s*(\d+)/) || text.match(/场外指\s*(\d+)/) || text.match(/場外指\s*(\d+)/);
   const bm = text.match(/爆破指[数數]?\s*[:：]?\s*(-?\d+)/);
@@ -83,7 +92,7 @@ export function parseLiq(raw) {
 export function parseRegex(rawText, meta, reg) {
   const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
   const groups = groupLines(lines, reg.nameToCk);
-  const found = new Map(), unknown_items = [], hints = [], parse_warnings = [];
+  const found = new Map(), incomplete = new Map(), unknown_items = [], hints = [], parse_warnings = [];
   for (const g of groups) {
     const text = g.lines.join(' ');
     for (const l of g.lines) if (/上一[个個]爆破[关關][键鍵]点|上一[个個]爆破[关關][键鍵]點/.test(l)) hints.push({ ck: g.ck, source_text: l });
@@ -95,6 +104,18 @@ export function parseRegex(rawText, meta, reg) {
       continue;
     }
     if (found.has(g.ck)) { if (complete) parse_warnings.push({ type: 'duplicate', ck: g.ck, source_text: src }); continue; }
+    if (!complete) {
+      // 已知標的但數據唔齊（例如「场外进场期第天」冇日數、缺 mag／brk）：記低，交 reconcile 判斷係咪兩邊都認為唔齊
+      // 「进场期第天」：期別寫咗但冇日數，period_type 仍然讀得到
+      const pt = f.period_type || (/[进進]场|[进進]場/.test(text) ? '進場期' : (/退场|退場/.test(text) ? '退場期' : null));
+      const ff = { ...f, period_type: pt };
+      if (!incomplete.has(g.ck)) incomplete.set(g.ck, {
+        ck: g.ck, raw_name: (g.lines[0].split(/[场場]外/)[0] || '').trim(),
+        mag: f.mag, brk: f.brk, period_type: pt, day: f.day, period_unit: f.period_unit,
+        zj: /逼近/.test(text), source_text: src, missing: missingFields(ff),
+      });
+      continue;
+    }
     if (complete) found.set(g.ck, {
       ck: g.ck, raw_name: (g.lines[0].split(/[场場]外/)[0] || '').trim(),
       mag: f.mag, brk: f.brk, period_type: f.period_type, day: f.day, period_unit: f.period_unit,
@@ -104,9 +125,10 @@ export function parseRegex(rawText, meta, reg) {
   let liquidity = null;
   try { liquidity = parseLiq(rawText); } catch (e) { parse_warnings.push({ type: 'liquidity_error', message: e.message }); }
   const assets = reg.assets.map(a => found.get(a.ck)).filter(Boolean);
+  const incomplete_assets = reg.assets.map(a => incomplete.get(a.ck)).filter(a => a && !found.has(a.ck));
   return {
     schema_version: 1, producer: 'regex',
     post: { notion_url: meta.notion_url, page_id: meta.page_id, title: meta.title, created_at_utc: meta.created_at_utc, edited_at_utc: meta.edited_at_utc, uk_date: meta.uk_date },
-    assets, liquidity, unknown_items, new_sections: [], hints, parse_warnings,
+    assets, incomplete_assets, liquidity, unknown_items, new_sections: [], hints, parse_warnings,
   };
 }

@@ -1,3 +1,4 @@
+import { blankLimit } from './reconcile.mjs';
 import { THRESHOLDS } from '../config.mjs';
 import { daysBetween } from './util.mjs';
 
@@ -44,7 +45,10 @@ export function runValidations(ctx) {
   else res.push(chk('date_new', 'block', false, `${date} 早過 repo 最新日期 ${lastCol}`));
   // 2 資產數
   const missing = rows.filter(r => r.mag === '').map(r => r.ck);
-  res.push(chk('asset_count', 'block', missing.length === 0, `${rows.length - missing.length}/${rows.length}（內建 + assets_extra.json）` + (missing.length ? '；缺：' + missing.join(', ') : '')));
+  const limit = blankLimit(rows.length);
+  const within = missing.length > 0 && missing.length <= limit;
+  res.push(chk('asset_count', within ? 'warn' : 'block', missing.length === 0,
+    `${rows.length - missing.length}/${rows.length}（內建 + assets_extra.json）` + (missing.length ? '；留空：' + missing.join(', ') + (within ? '（' + missing.length + ' ≤ 上限 ' + limit + '，其他資產照更新）' : '（超過上限 ' + limit + '，擋）') : '')));
   // 3 新資產要先有 row
   const noRow = reg.assets.filter(a => !html.includes(`<tr id="row_${a.ck.replace('|', '_')}"`)).map(a => a.ck);
   res.push(chk('asset_rows_exist', 'block', noRow.length === 0, noRow.length ? 'index.html 未有呢啲行：' + noRow.join(', ') : '全部資產行存在'));

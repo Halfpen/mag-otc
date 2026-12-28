@@ -63,7 +63,7 @@ function cmdReconcile(o) {
   if (!exists(P(dir, 'ai.json'))) throw new Error('未有 ai.json');
   const r = reconcile(readJson(P(dir, 'regex.json')), readJson(P(dir, 'ai.json')), fs.readFileSync(P(dir, 'raw.txt'), 'utf8'), loadRegistry(repo), readJson(P(dir, 'meta.json')));
   writeJson(P(dir, 'reconcile.json'), r);
-  status(dir, { stage: r.ok ? 'reconciled' : 'reconcile_failed', ok: r.ok, errors: r.errors, ignored_unknown: r.ignored_unknown });
+  status(dir, { stage: r.ok ? 'reconciled' : 'reconcile_failed', ok: r.ok, errors: r.errors, ignored_unknown: r.ignored_unknown, blank_assets: r.blank_assets || [], reconcile_warnings: r.warnings || [] });
   log(`reconcile：${r.ok ? 'OK' : 'FAIL'}（${r.errors.length} 錯誤，${r.warnings.length} 警告）`);
   return r;
 }
@@ -79,9 +79,11 @@ async function cmdBuild(o) {
   const since = new Date(Date.parse(date + 'T00:00:00Z') - THRESHOLDS.kdVerifyDays * 86400000).toISOString().slice(0, 10);
   const kdVerify = verifyKdHistory(html, since, date);
   const hist = htmlHistory(html), byCk = new Map(parsed.assets.map(a => [a.ck, a]));
+  const blankSet = new Set((rec.blank_assets || []).map(b => b.ck));
   const rows = reg.assets.map(a => {
     const p = byCk.get(a.ck);
-    if (!p) return { ck: a.ck, mag: '', brk: '', period: '' };
+    // 留空只限 reconcile 兩邊都確認唔齊／冇出現嘅資產（regex 本身唔會將唔齊嘅項目放入 assets）
+    if (!p || blankSet.has(a.ck)) return { ck: a.ck, mag: '', brk: '', period: '' };
     const cells = hist(a.ck, date), period = periodString(p.period_type, p.day);
     const k = computeKdJl(cells, p.mag, p.brk, period);
     return { ck: a.ck, mag: p.mag, brk: p.brk, period, period_type: p.period_type, day: p.day, zj: p.zj, kd: k.kd, jl: k.jl, ref: k.ref, prev: cells[cells.length - 1] || null };

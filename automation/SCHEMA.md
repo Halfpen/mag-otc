@@ -39,8 +39,16 @@
 }
 ```
 
+## 唔齊或者冇出現嘅標的（Steve 2026-12-28）
+原文漏咗某個標的嘅日數、mag 或 brk，或者成個標的冇出現：
+- AI 將唔齊嘅項目放入 `assets`，缺嘅欄填 `null`，加 `"incomplete": true`，`source_text` 照抄。唔好補數。
+- regex 會將已知但唔齊嘅標的放入 `incomplete_assets`，唔會放入 `assets`。
+- reconcile：某個 ck 只有一邊有完整數據 → 擋（可能係單邊解析出錯）。兩邊都冇完整數據，而且原文段落本身都唔似有齊 mag、brk、日數 → 該格留空，出警告。
+- 留空上限：多過 5 項，或者多過名單 10%（48 項即係 4 項）→ 成日擋。
+- 留空寫法：`data.json` 冇該日 key；`index.html` 寫 `<td class="mt" data-d="日期"></td>`。唔計 KD。
+
 ## 驗證規則（reconcile）
-- 兩邊 `assets` 嘅 ck 集合要一樣；每個 ck 嘅 mag／brk／period_type／day／zj 要一樣。
+- 兩邊完整項目嘅 ck 要對得上；每個完整 ck 嘅 mag／brk／period_type／day／zj 要一樣。唔齊／冇出現而且兩邊一致、數量唔超上限 → 留空，唔擋。
 - 反幻覺：每個 asset 嘅 source_text（去除空白後）要係 Notion 原文（去除空白後）嘅子字串；mag、brk、day 要以獨立數字出現喺 source_text。
 - liquidity 嘅 coins／net／inner／outer／dir 要一樣（`raw` 唔比較）。
 - unknown_items 嘅 (mag, brk) 集合要一樣；唔喺 `config.mjs` IGNORED_UNKNOWN（而家：地產）嘅未識別項目 → 擋。

@@ -110,6 +110,8 @@ export const THRESHOLDS = {
   kdVerifyDays: 30,     // build 時用最近 N 日歷史驗證 KD 移植
   candleBufferMs: 20000,// 5 分鐘 K 線收市後再等 20 秒先抓價
   maxCandleWaitMs: 7 * 60 * 1000,
+  maxBlankAssets: 5,    // 留空資產多過 5 項 → 擋（Steve 2026-12-28：漏數據可以留空該格，其他照更新）
+  maxBlankRatio: 0.10,  // 或者多過名單 10% → 擋
 };
 
 // 已知版面分區（新分區由 AI 判斷；見 EXTRACT_PROMPT.md）
